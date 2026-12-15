@@ -1,0 +1,11 @@
+package com.nearmart.nearmart.repository;
+
+import com.nearmart.nearmart.model.Order;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface OrderRepository extends JpaRepository<Order, Long> {
+    List<Order> findByBuyerId(Long buyerId);
+    List<Order> findByListingSellerId(Long sellerId);
+}
